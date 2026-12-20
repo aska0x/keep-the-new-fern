@@ -27,6 +27,9 @@ function checkGate(text: string): void {
   if (characters < 1 || characters > 160) {
     throw new Error(`entry is ${characters} characters; gate allows 1-160`);
   }
+  if (text !== text.trim()) {
+    throw new Error("entry must not carry leading or trailing white space");
+  }
 }
 
 function pickOutputDir(): string {
